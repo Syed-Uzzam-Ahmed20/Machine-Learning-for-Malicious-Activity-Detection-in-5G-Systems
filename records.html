@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="w-full max-w-6xl py-10">
+    <h2 class="text-2xl font-bold mb-6 text-center text-gray-700">Prediction Records</h2>
+
+    <div class="overflow-x-auto bg-white shadow-md rounded-lg">
+        <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-100">
+                <tr>
+                    <th class="px-4 py-3 text-left text-sm font-medium text-gray-700">ID</th>
+                    <th class="px-4 py-3 text-left text-sm font-medium text-gray-700">Input Data</th>
+                    <th class="px-4 py-3 text-left text-sm font-medium text-gray-700">AE Result</th>
+                    <th class="px-4 py-3 text-left text-sm font-medium text-gray-700">GNN Result</th>
+                    <th class="px-4 py-3 text-left text-sm font-medium text-gray-700">Final Prediction</th>
+                    <th class="px-4 py-3 text-left text-sm font-medium text-gray-700">Timestamp</th>
+                </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200">
+                {% for row in rows %}
+                <tr>
+                    <td class="px-4 py-2 text-sm text-gray-800">{{ row[0] }}</td>
+                    <td class="px-4 py-2 text-sm text-gray-800 break-all">{{ row[1] }}</td>
+                    <td class="px-4 py-2 text-sm text-gray-800">{{ row[2] }}</td>
+                    <td class="px-4 py-2 text-sm text-gray-800">{{ row[3] }}</td>
+                    <td class="px-4 py-2 text-sm font-semibold">
+                        {% if row[2] == '1' and row[3] == '1' %}
+                            <span class="text-red-600">Malicious</span>
+                        {% else %}
+                            <span class="text-green-600">Benign</span>
+                        {% endif %}
+                    </td>
+                    <td class="px-4 py-2 text-sm text-gray-800">{{ row[4] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="flex justify-center items-center mt-6 space-x-2">
+        {% if page > 1 %}
+        <a href="{{ url_for('records', page=page-1) }}" class="px-3 py-1 bg-blue-500 text-white rounded hover:bg-blue-600">Previous</a>
+        {% else %}
+        <span class="px-3 py-1 bg-gray-300 text-gray-600 rounded cursor-not-allowed">Previous</span>
+        {% endif %}
+
+        {% for p in range(1, total_pages + 1) %}
+        <a href="{{ url_for('records', page=p) }}"
+           class="px-3 py-1 rounded {{ 'bg-blue-600 text-white' if p == page else 'bg-gray-200 text-gray-800 hover:bg-blue-100' }}">
+            {{ p }}
+        </a>
+        {% endfor %}
+
+        {% if page < total_pages %}
+        <a href="{{ url_for('records', page=page+1) }}" class="px-3 py-1 bg-blue-500 text-white rounded hover:bg-blue-600">Next</a>
+        {% else %}
+        <span class="px-3 py-1 bg-gray-300 text-gray-600 rounded cursor-not-allowed">Next</span>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

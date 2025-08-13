@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>5G Threat Detection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between">
+            <h1 class="text-xl font-bold text-gray-800 text-center md:text-left">
+                A Machine Learning Approach to Threat Intelligence and Malicious Activity Detection in 5G Systems
+            </h1>
+            <div class="flex space-x-4 mt-2 md:mt-0">
+                <a href="/" class="text-blue-600 hover:underline">Home</a>
+                <a href="/detection" class="text-blue-600 hover:underline">Detection</a>
+                <a href="/analysis" class="text-blue-600 hover:underline">Analysis</a>
+                <a href="/gnn" class="text-blue-600 hover:underline">GNN</a>
+                <a href="/autoencoder" class="text-blue-600 hover:underline">Autoencoder</a>
+                <a href="/ensemble" class="text-blue-600 hover:underline">Ensemble</a>
+                <a href="/records" class="text-blue-600 hover:underline">Records</a>
+                <a href="/user_analysis" class="text-blue-600 hover:underline">User Analysis</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <main class="flex-grow flex items-center justify-center px-4">
+        {% block content %}{% endblock %}
+    </main>
+
+</body>
+</html>
